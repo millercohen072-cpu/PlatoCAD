@@ -1,29 +1,58 @@
 import pyvista as pv
 import numpy as np
 
+
+def on_button_click(pos):
+    print('You pressed the button')
+
+pl = pv.Plotter()
+widget = pv.WidgetComponent(plotter = pl)
+
+# wth why no typey in my keyword argument
+# (insert megamind image) no typey???
+#https://docs.pyvista.org/api/plotting/_autosummary/pyvista.renderwindowinteractor
+#check track click position and potentially make psuedo buttons
+#overall FIND A NEW LIBRARY
+interaction_event__: pv.InteractionEventType = 'end'
+widget.add_sphere_widget(
+    on_button_click,
+    center=(0, 0, 0),
+    radius=0.3,
+    theta_resolution=30,
+    phi_resolution=30,
+    color=None,
+    style='surface',
+    selected_color='pink',
+    indices=None,
+    pass_widget = False,
+    test_callback = True,
+    interaction_event = interaction_event__,
+)
+
 def make_cube():
     x = np.linspace(-0.5, 0.5, 25)
     grid = pv.StructuredGrid(*np.meshgrid(x, x, x))
-    surf = grid.extract_surface().triangulate().flip_faces()
+    surf = grid.extract_surface(algorithm = 'dataset_surface').triangulate().flip_faces()
     return surf
 
 #Sphere Data
-radius = 0.65
-center = (0, 0, 0)
+r = 0.65
+c = (0, 0, 0)
 
 # Create example PolyData meshes for boolean operations
-sphere = pv.Sphere(radius, center)
+sphere = pv.Sphere(radius = r, center = c)
 cube = make_cube()
 
 # Perform a boolean difference
 boolean = cube.boolean_difference(sphere)
-boolean.plot(color='darkgrey', smooth_shading=True, split_sharp_edges=True)
+
+pl.add_mesh(boolean, color='darkgrey', smooth_shading=True, split_sharp_edges=True)
+pl.show()
+# boolean.plot(color='darkgrey', smooth_shading=True, split_sharp_edges=True)
 
 
 
-
-
-# #make a button to setup a circle or cube
+# # make a button to setup a circle or cube
 # # Source - https://stackoverflow.com/q/6920302
 # # Posted by Jack, modified by community. See post 'Timeline' for change history
 # # Retrieved 2026-12-21, License - CC BY-SA 4.0
