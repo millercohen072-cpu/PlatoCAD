@@ -1,7 +1,7 @@
 import pyvista as pv
 import numpy as np
 
-
+#just activates without press
 def on_button_click(pos):
     print('You pressed the button')
 
@@ -72,3 +72,10 @@ pl.show()
 # #working example but needs to be integrated into the same window as the 3d model
 
 # #Overall thinking process should be: get circle and square to work-> make circle and square button-> get into the user filling in needed details -> editing name and position of square and circle buttons -> save as stl, etc. ->other basic shapes -> add shape customaization -> add UI customization -> get into other features and QoL stuff
+
+# Trying to use PysimpleGUI for buttons now???
+# library
+import PySimpleGUI as sg 
+# circle button
+circle_button = [sg.Button('Circle')]
+#a bit confused on how this library is supposed to work not clear on simple buttons, and it is driving me insane
