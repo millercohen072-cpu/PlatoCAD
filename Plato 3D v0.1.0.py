@@ -80,4 +80,3 @@ import PySimpleGUI as sg
 # circle button
 circle_button = [sg.Button('Circle')]
 #a bit confused on how this library is supposed to work not clear on simple buttons, and it is driving me insane
-
