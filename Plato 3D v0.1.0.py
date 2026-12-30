@@ -36,3 +36,13 @@ def loop():
 render.setAnimationLoop(loop)
 
 run()
+
+#circle button image
+import imageio.v3 as iio 
+import matplotlib.pyplot as plt
+image = iio.imread(r"E:\VSCodium\saves\PlatoCAD\images\Screenshot 2026-12-30 141740.png")
+
+plt.imshow(image)
+plt.axis("off")
+plt.show()
+#fixed jpg color switching bug by changing to png, just a imageio issue
