@@ -80,3 +80,13 @@ import PySimpleGUI as sg
 # circle button
 circle_button = [sg.Button('Circle')]
 #a bit confused on how this library is supposed to work not clear on simple buttons, and it is driving me insane
+
+#testing the image for the circle button
+import imageio.v3 as iio 
+import matplotlib.pyplot as plt
+image = iio.imread(r"E:\VSCodium\saves\PlatoCAD\images\Screenshot 2026-12-30 141740.png")
+
+plt.imshow(image)
+plt.axis("off")
+plt.show()
+#fixed jpg color switching bug by changing to png, just a imageio issue
